@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>Najme & Mr. Goat 😂</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    font-family: Tahoma, sans-serif;
+    overflow: hidden;
+  }
+
+  #stage {
+    position: relative;
+    width: 600px;
+    height: 450px;
+  }
+
+  /* نجمه */
+  #najme {
+    position: absolute;
+    left: 30px;
+    bottom: 80px;
+    font-size: 100px;
+    transition: transform 0.5s ease;
+    transform-origin: bottom center;
+    z-index: 3;
+  }
+
+  /* آقای بز */
+  #goat {
+    position: absolute;
+    right: 60px;
+    bottom: 80px;
+    font-size: 110px;
+    transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transform-origin: bottom center;
+    z-index: 2;
+  }
+
+  /* سوراخ‌های روی بدن بز */
+  .hole {
+    position: absolute;
+    background: radial-gradient(circle at 35% 35%, #000 0%, #1a0a0a 50%, #3a1a1a 100%);
+    border-radius: 50%;
+    box-shadow: inset 0 0 8px #000, 0 0 6px rgba(255, 46, 99, 0.5);
+    z-index: 4;
+    opacity: 0;
+    transform: scale(0);
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .hole.show {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  /* استیکر 🖕 */
+  #fuckEmoji {
+    position: absolute;
+    font-size: 60px;
+    opacity: 0;
+    transform: translateY(40px) scale(0.2);
+    transition: all 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 6;
+    pointer-events: none;
+    filter: drop-shadow(0 0 15px #ff2e63);
+  }
+
+  /* استیکر FUCK که از سوراخ بیرون میاد */
+  #fuckSticker {
+    position: absolute;
+    font-size: 55px;
+    font-weight: 900;
+    color: #ff2e63;
+    text-shadow: 0 0 15px #ff2e63, 0 0 30px #ff2e63, 2px 2px 0 #000;
+    font-family: 'Impact', 'Arial Black', sans-serif;
+    letter-spacing: 2px;
+    opacity: 0;
+    transform: translateY(40px) scale(0.2);
+    transition: all 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 6;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  /* متن FUCK FUCK */
+  #fuckText {
+    position: absolute;
+    top: 30px;
+    left: 50%;
+    transform: translateX(-50%) scale(0);
+    font-size: 46px;
+    font-weight: 900;
+    color: #ff2e63;
+    font-family: 'Impact', 'Arial Black', sans-serif;
+    letter-spacing: 3px;
+    text-shadow: 0 0 20px #ff2e63, 0 0 40px #ff2e63, 0 0 60px #ff0055;
+    opacity: 0;
+    transition: all 0.4s ease;
+    z-index: 7;
+    white-space: nowrap;
+  }
+
+  .hit {
+    animation: slap 0.4s ease;
+  }
+
+  @keyframes slap {
+    0% { transform: rotate(0deg); }
+    20% { transform: rotate(-15deg) translateX(-20px); }
+    40% { transform: rotate(10deg) translateX(10px); }
+    60% { transform: rotate(-8deg); }
+    80% { transform: rotate(5deg); }
+    100% { transform: rotate(0deg); }
+  }
+
+  #goat.shake {
+    animation: goatShake 0.5s ease;
+  }
+
+  @keyframes goatShake {
+    0% { transform: translateX(0) rotate(0); }
+    20% { transform: translateX(30px) rotate(15deg); }
+    40% { transform: translateX(-10px) rotate(-10deg); }
+    60% { transform: translateX(20px) rotate(8deg); }
+    80% { transform: translateX(-5px) rotate(-3deg); }
+    100% { transform: translateX(0) rotate(0); }
+  }
+
+  #startBtn {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 12px 30px;
+    font-size: 18px;
+    font-family: Tahoma;
+    background: #ff2e63;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(255, 46, 99, 0.6);
+    transition: 0.3s;
+    z-index: 10;
+  }
+
+  #startBtn:hover {
+    background: #ff5c8a;
+    box-shadow: 0 0 30px rgba(255, 46, 99, 0.9);
+  }
+
+  .star {
+    position: absolute;
+    font-size: 30px;
+    pointer-events: none;
+    animation: explode 0.8s ease-out forwards;
+    z-index: 5;
+  }
+
+  @keyframes explode {
+    0% { opacity: 1; transform: translate(0, 0) scale(1); }
+    100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(0); }
+  }
+
+  .soundWave {
+    position: absolute;
+    border: 3px solid #ff2e63;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: wave 0.8s ease-out forwards;
+    z-index: 1;
+  }
+
+  @keyframes wave {
+    0% { width: 20px; height: 20px; opacity: 1; }
+    100% { width: 200px; height: 200px; opacity: 0; }
+  }
+
+  .fuckTrail {
+    position: absolute;
+    font-size: 24px;
+    font-weight: 900;
+    color: #ff2e63;
+    opacity: 0;
+    animation: trailOut 0.6s ease-out forwards;
+    pointer-events: none;
+    z-index: 5;
+    font-family: 'Impact', 'Arial Black', sans-serif;
+  }
+
+  @keyframes trailOut {
+    0% { opacity: 0.8; transform: translate(0,0) scale(0.5); }
+    100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(1.2); }
+  }
+</style>
+</head>
+<body>
+
+<div id="stage">
+  <div id="najme">👩</div>
+  <div id="goat">🐐</div>
+  <div id="fuckEmoji">🖕</div>
+  <div id="fuckSticker">FUCK</div>
+  <div id="fuckText">FUCK FUCK FUCK!</div>
+  <button id="startBtn">بزن روش نجمه</button>
+</div>
+
+<script>
+  const najme = document.getElementById('najme');
+  const goat = document.getElementById('goat');
+  const fuckEmoji = document.getElementById('fuckEmoji');
+  const fuckSticker = document.getElementById('fuckSticker');
+  const fuckText = document.getElementById('fuckText');
+  const startBtn = document.getElementById('startBtn');
+  const stage = document.getElementById('stage');
+
+  let running = false;
+  let audioCtx = null;
+
+  // ==== ساخت سوراخ‌ها روی بدن بز ====
+  const holes = [];
+  function createHoles() {
+    const positions = [
+      { left: 350, top: 190, size: 22 },
+      { left: 375, top: 230, size: 18 },
+      { left: 330, top: 250, size: 20 },
+      { left: 395, top: 175, size: 16 },
+      { left: 360, top: 270, size: 19 },
+      { left: 410, top: 250, size: 17 },
+      { left: 345, top: 215, size: 15 },
+      { left: 385, top: 205, size: 14 },
+      { left: 420, top: 215, size: 16 },
+      { left: 320, top: 230, size: 14 },
+    ];
+
+    positions.forEach((p, i) => {
+      const hole = document.createElement('div');
+      hole.className = 'hole';
+      hole.style.left = p.left + 'px';
+      hole.style.top = p.top + 'px';
+      hole.style.width = p.size + 'px';
+      hole.style.height = p.size + 'px';
+      hole.dataset.index = i;
+      stage.appendChild(hole);
+      holes.push(hole);
+    });
+  }
+  createHoles();
+
+  // ==== صداها ====
+  function initAudio() {
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+  }
+
+  function playSlapSound() {
+    initAudio();
+    const ctx = audioCtx;
+    const now = ctx.currentTime;
+
+    const bufferSize = ctx.sampleRate * 0.15;
+    const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) {
+      data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.3));
+    }
+    const noise = ctx.createBufferSource();
+    noise.buffer = buffer;
+
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.value = 1800;
+    filter.Q.value = 0.8;
+
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.8, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+
+    noise.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+    noise.start(now);
+
+    const osc = ctx.createOscillator();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(180, now);
+    osc.frequency.exponentialRampToValueAtTime(60, now + 0.15);
+    const oscGain = ctx.createGain();
+    oscGain.gain.setValueAtTime(0.7, now);
+    oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+    osc.connect(oscGain);
+    oscGain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.15);
+  }
+
+  function playFuckSound() {
+    initAudio();
+    const ctx = audioCtx;
+    const now = ctx.currentTime;
+
+    const osc = ctx.createOscillator();
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(300, now);
+    osc.frequency.linearRampToValueAtTime(450, now + 0.1);
+    osc.frequency.linearRampToValueAtTime(350, now + 0.2);
+    osc.frequency.linearRampToValueAtTime(500, now + 0.3);
+    osc.frequency.linearRampToValueAtTime(250, now + 0.5);
+
+    const lfo = ctx.createOscillator();
+    lfo.type = 'sine';
+    lfo.frequency.value = 25;
+    const lfoGain = ctx.createGain();
+    lfoGain.gain.value = 40;
+    lfo.connect(lfoGain);
+    lfoGain.connect(osc.frequency);
+    lfo.start(now);
+
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'bandpass';
+    filter.frequency.value = 800;
+    filter.Q.value = 2;
+
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(0.6, now + 0.05);
+    gain.gain.linearRampToValueAtTime(0.5, now + 0.35);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.6);
+
+    osc.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.6);
+    lfo.stop(now + 0.6);
+  }
+
+  function playStickerSound() {
+    initAudio();
+    const ctx = audioCtx;
+    const now = ctx.currentTime;
+
+    const osc = ctx.createOscillator();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(200, now);
+    osc.frequency.exponentialRampToValueAtTime(1400, now + 0.4);
+
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.35, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
+
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.4);
+  }
+
+  // ==== افکت‌ها ====
+  function createStars(x, y) {
+    const emojis = ['💥', '⭐', '✨', '💢', '🔥'];
+    for (let i = 0; i < 8; i++) {
+      const star = document.createElement('div');
+      star.className = 'star';
+      star.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      star.style.left = x + 'px';
+      star.style.top = y + 'px';
+      const angle = (Math.PI * 2 * i) / 8;
+      const dist = 80 + Math.random() * 60;
+      star.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+      star.style.setProperty('--ty', Math.sin(angle) * dist + 'px');
+      stage.appendChild(star);
+      setTimeout(() => star.remove(), 800);
+    }
+  }
+
+  function createSoundWave(x, y) {
+    const wave = document.createElement('div');
+    wave.className = 'soundWave';
+    wave.style.left = (x - 10) + 'px';
+    wave.style.top = (y - 10) + 'px';
+    stage.appendChild(wave);
+    setTimeout(() => wave.remove(), 800);
+  }
+
+  function createFuckTrail(x, y) {
+    for (let i = 0; i < 6; i++) {
+      const trail = document.createElement('div');
+      trail.className = 'fuckTrail';
+      trail.textContent = 'FUCK';
+      trail.style.left = x + 'px';
+      trail.style.top = y + 'px';
+      const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.6;
+      const dist = 60 + Math.random() * 80;
+      trail.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+      trail.style.setProperty('--ty', Math.sin(angle) * dist + 'px');
+      trail.style.animationDelay = (i * 0.05) + 's';
+      stage.appendChild(trail);
+      setTimeout(() => trail.remove(), 800);
+    }
+  }
+
+  // ==== اجرای صحنه ====
+  function playScene() {
+    if (running) return;
+    running = true;
+    initAudio();
+
+    // ریست
+    najme.style.transform = '';
+    goat.style.transform = '';
+    goat.classList.remove('shake');
+    fuckEmoji.style.opacity = '0';
+    fuckEmoji.style.transform = 'translateY(40px) scale(0.2)';
+    fuckEmoji.style.right = 'auto';
+    fuckEmoji.style.bottom = 'auto';
+    fuckSticker.style.opacity = '0';
+    fuckSticker.style.transform = 'translateY(40px) scale(0.2)';
+    fuckText.style.opacity = '0';
+    fuckText.style.transform = 'translateX(-50%) scale(0)';
+    holes.forEach(h => h.classList.remove('show'));
+
+    // مرحله ۱: نجمه می‌زنه
+    setTimeout(() => {
+      najme.style.transform = 'translateX(180px) rotate(-30deg)';
+      najme.classList.add('hit');
+    }, 200);
+
+    // مرحله ۲: ضربه به بز
+    setTimeout(() => {
+      goat.classList.add('shake');
+      createStars(350, 220);
+      createSoundWave(350, 240);
+      playSlapSound();
+    }, 550);
+
+    // مرحله ۳: سوراخ‌ها ظاهر می‌شن
+    setTimeout(() => {
+      holes.forEach((hole, i) => {
+        setTimeout(() => {
+          hole.classList.add('show');
+        }, i * 80);
+      });
+    }, 900);
+
+    // مرحله ۴: استیکر 🖕 و FUCK از سوراخ وسط بیرون میان
+    setTimeout(() => {
+      const centerHole = holes[0];
+      const hx = parseFloat(centerHole.style.left) + parseFloat(centerHole.style.width) / 2;
+      const hy = parseFloat(centerHole.style.top) + parseFloat(centerHole.style.height) / 2;
+
+      // استیکر 🖕 از سوراخ بیرون میاد
+      fuckEmoji.style.left = (hx - 30) + 'px';
+      fuckEmoji.style.top = (hy - 20) + 'px';
+      fuckEmoji.style.opacity = '1';
+      fuckEmoji.style.transform = 'translateY(-90px) scale(1.6) rotate(-10deg)';
+
+      // استیکر FUCK هم از سوراخ بیرون میاد (کمی بالاتر)
+      fuckSticker.style.left = (hx - 40) + 'px';
+      fuckSticker.style.top = (hy - 20) + 'px';
+      fuckSticker.style.opacity = '1';
+      fuckSticker.style.transform = 'translateY(-150px) scale(1.6) rotate(-8deg)';
+
+      createFuckTrail(hx, hy);
+      playStickerSound();
+    }, 1500);
+
+    // مرحله ۵: بز می‌گه FUCK FUCK FUCK
+    setTimeout(() => {
+      fuckText.style.opacity = '1';
+      fuckText.style.transform = 'translateX(-50%) scale(1)';
+      playFuckSound();
+    }, 1900);
+
+    // مرحله ۶: برگشت
+    setTimeout(() => {
+      najme.style.transform = '';
+      najme.classList.remove('hit');
+      goat.style.transform = '';
+      goat.classList.remove('shake');
+    }, 3400);
+
+    // ریست کامل
+    setTimeout(() => {
+      fuckEmoji.style.opacity = '0';
+      fuckEmoji.style.transform = 'translateY(40px) scale(0.2)';
+      fuckSticker.style.opacity = '0';
+      fuckSticker.style.transform = 'translateY(40px) scale(0.2)';
+      fuckText.style.opacity = '0';
+      fuckText.style.transform = 'translateX(-50%) scale(0)';
+      holes.forEach(h => h.classList.remove('show'));
+      running = false;
+    }, 4000);
+  }
+
+  startBtn.addEventListener('click', playScene);
+</script>
+
+</body>
+</html>
